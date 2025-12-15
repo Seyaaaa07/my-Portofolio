@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Contact</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #001122 0%, #000 100%), 
+                        radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+            background-size: cover;
+            color: #fff; 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+        .neon-text { color: #00ffff; text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 45px #00ffff; }
+        header { background-color: rgba(0, 17, 34, 0.9); padding: 25px; position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav ul li { margin: 0 25px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s; }
+        nav ul li a:hover { color: #00ffff; text-shadow: 0 0 15px #00ffff; transform: translateY(-2px); }
+        section { padding: 100px 20px 50px; max-width: 1200px; margin: 0 auto; min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; animation: fadeIn 1.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .contact-content { background-color: rgba(0, 17, 34, 0.8); padding: 40px; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); text-align: center; max-width: 600px; width: 100%; position: relative; overflow: hidden; }
+        .contact-content::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.05), transparent); animation: shimmer 3s infinite; pointer-events: none; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .contact-content h2 { font-size: 2.5rem; margin-bottom: 30px; animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 45px #00ffff; } to { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff; } }
+        .contact-content p { margin-bottom: 40px; opacity: 0; animation: fadeInUp 1s ease-out 0.5s forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .social-links { display: flex; flex-direction: column; gap: 20px; opacity: 0; animation: fadeInUp 1s ease-out 1s forwards; }
+        .social-item { display: flex; align-items: center; justify-content: center; gap: 15px; padding: 15px; background-color: rgba(0, 255, 255, 0.1); border-radius: 10px; border: 1px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s; }
+        .social-item:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 0 20px #00ffff; background-color: rgba(0, 255, 255, 0.2); }
+        .social-item a { color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: bold; transition: color 0.3s; }
+        .social-item a:hover { color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+        .social-item .icon { font-size: 2rem; color: #00ffff; text-shadow: 0 0 10px #00ffff; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .back-btn { display: inline-block; margin-top: 40px; padding: 15px 30px; background-color: rgba(0, 255, 255, 0.1); border: 2px solid #00ffff; border-radius: 25px; color: #00ffff; text-decoration: none; font-weight: bold; font-size: 1.2rem; transition: all 0.3s; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); opacity: 0; animation: fadeInUp 1s ease-out 1.5s forwards; }
+        .back-btn:hover { background-color: #00ffff; color: #000; box-shadow: 0 0 25px #00ffff; transform: translateY(-3px) scale(1.05); }
+        footer { background-color: rgba(0, 0, 0, 0.9); text-align: center; padding: 25px; color: #00ffff; text-shadow: 0 0 15px #00ffff; }
+        @media (max-width: 768px) { 
+            nav ul { flex-direction: column; gap: 15px; }
+            .contact-content h2 { font-size: 2rem; }
+            .social-links { gap: 15px; }
+            .back-btn { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <div class="contact-content">
+            <h2 class="neon-text">Contact Me</h2>
+            <p>Hubungi saya melalui sosial media berikut:</p>
+            <div class="social-links">
+                <div class="social-item">
+                    <div class="icon">📸</div>
+                    <a href="https://instagram.com/thyvkaar" target="_blank">@thyvkaar</a>
+                </div>
+                <div class="social-item">
+                    <div class="icon">💬</div>
+                    <a href="https://wa.me/6282138304166" target="_blank">+62 8213 8304 166</a>
+                </div>
+                <div class="social-item">
+                    <div class="icon">✉️</div>
+                    <a href="mailto:sekar.yulisya.alni@gmail.com">sekaryulisyaalni08@gmail.com</a>
+                </div>
+            </div>
+            <a href="index.html" class="back-btn">Back to Home</a>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#00ffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": false
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>

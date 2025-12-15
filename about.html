@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - About</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #001122 0%, #000 100%), 
+                        radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+            background-size: cover;
+            color: #fff; 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+        .neon-text { color: #00ffff; text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 45px #00ffff; }
+        header { background-color: rgba(0, 17, 34, 0.9); padding: 25px; position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav ul li { margin: 0 25px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s; }
+        nav ul li a:hover { color: #00ffff; text-shadow: 0 0 15px #00ffff; transform: translateY(-2px); }
+        section { padding: 100px 20px 50px; max-width: 1200px; margin: 0 auto; min-height: 100vh; display: flex; align-items: center; justify-content: center; animation: fadeIn 1.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .about-content { display: flex; flex-direction: column; gap: 30px; max-width: 1200px; width: 100%; background-color: rgba(0, 17, 34, 0.8); padding: 50px; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); position: relative; overflow: hidden; }
+        .about-content::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.05), transparent); animation: shimmer 3s infinite; pointer-events: none; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .about-image { display: flex; align-items: center; gap: 60px; }
+        .about-image img { width: 100%; max-width: 300px; height: auto; border-radius: 15px; border: 3px solid #00ffff; box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; transition: transform 0.3s, box-shadow 0.3s; }
+        .about-image img:hover { transform: scale(1.05) rotate(2deg); box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff; }
+        .about-title-name { flex: 1; margin-left: 20px; }
+        .about-title-name h2 { font-size: 3.5rem; margin-bottom: 0; animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 45px #00ffff; } to { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff; } }
+        .about-title-name .name { font-size: 2.5rem; margin-top: 0; text-align: left; color: #fff; }
+        .about-text p { font-size: 1.2rem; margin-bottom: 20px; transition: color 0.3s; }
+        .about-text p:hover { color: #00ffff; }
+        .skills { margin-top: 30px; }
+        .skills h3 { font-size: 1.8rem; margin-bottom: 20px; color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .skill-item { background-color: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); transition: transform 0.3s, box-shadow 0.3s; }
+        .skill-item:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 0 20px #00ffff; }
+        .skill-item .icon { font-size: 2rem; margin-bottom: 10px; color: #00ffff; text-shadow: 0 0 10px #00ffff; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .skill-item h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .skill-item p { font-size: 0.9rem; color: #ccc; }
+        .next-button { text-align: center; margin-top: 40px; }
+        .next-button a { display: inline-block; padding: 15px 30px; background-color: rgba(0, 255, 255, 0.1); color: #00ffff; text-decoration: none; border: 2px solid #00ffff; border-radius: 25px; font-size: 1.2rem; font-weight: bold; text-shadow: 0 0 10px #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.5); transition: all 0.3s; }
+        .next-button a:hover { background-color: #00ffff; color: #000; box-shadow: 0 0 25px #00ffff; transform: translateY(-3px); }
+        footer { background-color: rgba(0, 0, 0, 0.9); text-align: center; padding: 25px; color: #00ffff; text-shadow: 0 0 15px #00ffff; }
+        @media (max-width: 768px) { 
+            nav ul { flex-direction: column; gap: 15px; }
+            .about-content { flex-direction: column; text-align: center; gap: 30px; padding: 30px; }
+            .about-image { flex-direction: column; gap: 20px; }
+            .about-title-name h2 { font-size: 2.5rem; }
+            .about-title-name .name { font-size: 2rem; text-align: center; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .next-button a { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="1765445899699.jpg" alt="Foto Saya">
+                <div class="about-title-name">
+                    <h2 class="neon-text">About Me</h2>
+                    <h1 class="name">Sekar Yulisya Alni</h1>
+                </div>
+            </div>
+            <div class="about-text">
+                <p>Saya siswa SMK Negeri 11 Semarang dari kelas XI GIM 1 yang memiliki minat pada bidang teknologi informasi, khususnya pemrograman dan pengembangan website. Selama menjalani pendidikan di jurusan GIM, saya mempelajari dasar-dasar pembuatan website serta logika pemrograman melalui praktik langsung dan pengerjaan proyek sederhana.</p>  
+                <p>Saya memiliki minat pada bidang teknologi informasi, khususnya pengembangan website dan pemrograman. Selama menjalani pendidikan di jurusan GIM, saya belajar memahami dasar-dasar pembuatan website, logika pemrograman, serta terbiasa mengerjakan tugas dan proyek secara terstruktur baik secara mandiri maupun berkelompok.</p>
+                <p>Dalam keseharian, saya terbiasa menjaga komunikasi yang baik, mampu bekerja sama dalam tim, serta bertanggung jawab dalam menyelesaikan tugas dan proyek. Saya percaya kemampuan bekerja sama dan mengatur diri sendiri sangat membantu dalam proses belajar maupun kegiatan sehari-hari.</p>
+                <div class="skills">
+                    <h3>Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="icon">💻</div>
+                            <h4>HTML</h4>
+                            <p>Struktur web yang solid</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="icon">🎨</div>
+                            <h4>CSS</h4>
+                            <p>Styling dan animasi</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="icon">⚡</div>
+                            <h4>JavaScript</h4>
+                            <p>Interaktivitas dinamis</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="icon">🖌️</div>
+                            <h4>UI/UX</h4>
+                            <p>Desain antarmuka pengguna</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="icon">📐</div>
+                            <h4>2D</h4>
+                            <p>Desain grafis 2D</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="icon">🚀</div>
+                            <h4>Performance</h4>
+                            <p>Optimasi kecepatan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="next-button">
+                <a href="project.html">Next: Projects →</a>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#00ffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": false
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
